@@ -5,6 +5,7 @@ function Hero() {
   return (
     <section
       id="home"
+      aria-labelledby="hero-title"
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-16 text-center supports-[height:100dvh]:min-h-dvh"
     >
       {/* 背景层 1：CSS 渐变底 */}
@@ -27,7 +28,10 @@ function Hero() {
 
       {/* 内容层 */}
       <div className="relative z-10 flex max-w-3xl flex-col items-center gap-6">
-        <h1 className="text-4xl font-bold tracking-tight break-words text-slate-900 sm:text-6xl lg:text-7xl dark:text-slate-100">
+        <h1
+          id="hero-title"
+          className="text-4xl font-bold tracking-tight break-words text-slate-900 sm:text-6xl lg:text-7xl dark:text-slate-100"
+        >
           {profile.name}
         </h1>
         <p className="text-xl font-medium break-words text-cyan-800 sm:text-2xl dark:text-cyan-300">
