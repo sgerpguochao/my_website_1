@@ -6,5 +6,5 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { label: '首页', href: '#home' },
   { label: '项目', href: '#projects' },
-  { label: '联系我', href: '#contact' },
+  { label: '关于我', href: '#about' },
 ]
