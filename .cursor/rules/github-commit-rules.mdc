@@ -1,5 +1,5 @@
 ---
-description: openclaw_hub 项目 GitHub 提交规范
+description: my_website_1 项目 GitHub 提交规范
 alwaysApply: true
 ---
 
@@ -13,7 +13,7 @@ alwaysApply: true
 
 ## 提交前检查
 
-1. 运行相关测试，确保无回归
+1. 运行 `npm run lint` 和 `npm run build`，确保无报错
 2. 检查 `.gitignore`，避免提交敏感文件
 3. 提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/)
 
