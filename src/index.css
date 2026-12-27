@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+/* Tailwind v4：启用 class 策略暗色模式（<html class="dark">） */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Hero 背景：亮色主题 */
+  --hero-from: #e0f2fe;
+  --hero-via: #eef2ff;
+  --hero-to: #ede9fe;
+  --hero-glow-a: rgba(34, 211, 238, 0.35);
+  --hero-glow-b: rgba(139, 92, 246, 0.25);
+  --hero-scrim: rgba(248, 250, 252, 0.55);
+
+  /* Canvas 粒子：亮色主题 */
+  --particle-color: rgba(8, 145, 178, 0.55);
+  --particle-line: rgba(8, 145, 178, 0.22);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Hero 背景：暗色主题 */
+  --hero-from: #020617;
+  --hero-via: #0f172a;
+  --hero-to: #1e1b4b;
+  --hero-glow-a: rgba(34, 211, 238, 0.3);
+  --hero-glow-b: rgba(139, 92, 246, 0.3);
+  --hero-scrim: rgba(2, 6, 23, 0.55);
+
+  /* Canvas 粒子：暗色主题 */
+  --particle-color: rgba(103, 232, 249, 0.75);
+  --particle-line: rgba(103, 232, 249, 0.25);
+}
