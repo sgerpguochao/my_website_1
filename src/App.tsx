@@ -1,10 +1,10 @@
 import Hero from './components/Hero/Hero'
-import ThemeToggle from './components/Hero/ThemeToggle'
+import Navbar from './components/Navbar/Navbar'
 
 function App() {
   return (
     <>
-      <ThemeToggle />
+      <Navbar />
       <Hero />
     </>
   )

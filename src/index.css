@@ -5,6 +5,7 @@
 
 :root {
   color-scheme: light;
+  --nav-height: 3.5rem;
 
   /* Hero 背景：亮色主题 */
   --hero-from: #e0f2fe;
@@ -33,4 +34,15 @@
   /* Canvas 粒子：暗色主题 */
   --particle-color: rgba(103, 232, 249, 0.75);
   --particle-line: rgba(103, 232, 249, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

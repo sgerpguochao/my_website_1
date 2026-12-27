@@ -24,7 +24,10 @@ function Hero() {
   }
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-16 text-center supports-[height:100dvh]:min-h-dvh">
+    <section
+      id="home"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-16 text-center supports-[height:100dvh]:min-h-dvh"
+    >
       {/* 背景层 1：CSS 渐变底 */}
       <div
         aria-hidden="true"
