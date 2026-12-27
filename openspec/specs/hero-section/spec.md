@@ -32,38 +32,25 @@ Hero 区块 SHALL 以全屏高度（视口高度）占满首屏，并在水平�
 - **WHEN** 访客访问首页
 - **THEN** 页面不出现计数器按钮、“Count is”文本或模板说明文字
 
-### Requirement: CTA 按钮点击后直接显示占位提示
-Hero 区块 SHALL 提供一个文案为“查看我的作品”的 CTA 按钮，点击后 MUST 在按钮下方直接显示提示文本“项目展示即将上线”，且 MUST NOT 发生页面跳转、路由切换或外部链接导航。
+### Requirement: CTA 按钮通过锚点跳转到项目区块
+Hero 区块的 CTA 按钮 SHALL 为指向 `#projects` 的锚点链接，文案保持“查看我的作品”；点击后 MUST 平滑滚动到项目展示区块，MUST NOT 跳转外部地址或触发路由切换；页面除顶部导航栏、CTA 与项目卡片 GitHub 链接外 SHALL NOT 渲染其他菜单或导航链接。
 
 #### Scenario: 访客点击 CTA 按钮
-- **GIVEN** 访客位于首页 Hero 区块
+- **GIVEN** 访客位于首页 Hero 区块且页面存在 `id="projects"` 区块
 - **WHEN** 访客点击 CTA 按钮
-- **THEN** 按钮下方直接显示提示文本“项目展示即将上线”，页面 URL 不发生变化
-
-#### Scenario: 提示自动消失且无过渡动画
-- **GIVEN** CTA 占位提示已显示
-- **WHEN** 显示时长达到 3 秒
-- **THEN** 提示文本直接从页面移除，不出现淡出或滑动过渡动画
-
-#### Scenario: 提示直接显示无过渡动画（边界）
-- **GIVEN** 访客位于首页 Hero 区块
-- **WHEN** 访客点击 CTA 按钮
-- **THEN** 提示文本直接出现，不包含淡入、滑动或缩放等过渡动画
-
-#### Scenario: 连续多次点击 CTA（边界）
-- **GIVEN** CTA 占位提示已显示
-- **WHEN** 访客再次点击 CTA 按钮
-- **THEN** 提示重新计时并保持单条显示，不出现重复堆叠的提示文本
-
-### Requirement: CTA 按钮不提供真实项目跳转
-Hero 区块的 CTA 按钮 MUST NOT 链接到任何真实项目页面或外部地址，也 MUST NOT 触发路由切换；页面除顶部导航栏外 SHALL NOT 渲染其他菜单或导航链接。
+- **THEN** 页面平滑滚动到 `#projects` 区块顶部且不被固定导航栏遮挡，不跳转外部地址
 
 #### Scenario: CTA 语义检查
 - **GIVEN** 站点已完成本次变更
-- **WHEN** 访客浏览首页 Hero 区块
-- **THEN** CTA 按钮不是指向外部地址或站内路由的链接，点击后页面不发生跳转
+- **WHEN** 访客查看 Hero 区块的 CTA
+- **THEN** CTA 为 `<a href="#projects">` 锚点链接，不是外部地址或站内路由
 
-#### Scenario: 除顶部导航外无其他导航链接（边界）
+#### Scenario: 系统开启减少动态效果（边界）
+- **GIVEN** 用户系统偏好为 `prefers-reduced-motion: reduce`
+- **WHEN** 访客点击 CTA 按钮
+- **THEN** 页面直接跳转到 `#projects` 区块，不使用平滑滚动动画
+
+#### Scenario: 除顶部导航、CTA 与项目卡片链接外无其他链接（边界）
 - **GIVEN** 站点已完成本次变更
 - **WHEN** 访客浏览整个页面
-- **THEN** 页面中除顶部导航栏内的“首页”“项目”“联系我”链接外，不存在其他菜单或导航链接
+- **THEN** 页面中除顶部导航栏的“首页”“项目”“联系我”链接、Hero CTA 链接与项目卡片内的 GitHub 链接外，不存在其他链接

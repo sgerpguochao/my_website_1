@@ -1,28 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
 import { profile } from '../../data/profile'
 import ParticleField from './ParticleField'
 
-const CTA_HINT_DURATION_MS = 3000
-
 function Hero() {
-  const [showHint, setShowHint] = useState(false)
-  const hintTimerRef = useRef<number | undefined>(undefined)
-
-  useEffect(() => {
-    return () => {
-      window.clearTimeout(hintTimerRef.current)
-    }
-  }, [])
-
-  const handleCtaClick = () => {
-    // 重复点击先清除上一次定时器，保证始终只有一条提示并重新计时
-    window.clearTimeout(hintTimerRef.current)
-    setShowHint(true)
-    hintTimerRef.current = window.setTimeout(() => {
-      setShowHint(false)
-    }, CTA_HINT_DURATION_MS)
-  }
-
   return (
     <section
       id="home"
@@ -57,24 +36,12 @@ function Hero() {
         <p className="text-base break-words text-slate-700 sm:text-lg dark:text-slate-300">
           {profile.tagline}
         </p>
-
-        <div className="mt-2 flex flex-col items-center">
-          <button
-            type="button"
-            onClick={handleCtaClick}
-            className="rounded-lg bg-cyan-700 px-6 py-3 font-medium text-white hover:bg-cyan-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
-          >
-            {profile.ctaLabel}
-          </button>
-          {/* 固定高度区域：提示出现/消失不引起布局跳动 */}
-          <p
-            role="status"
-            aria-live="polite"
-            className="min-h-6 pt-2 text-sm font-medium text-slate-700 dark:text-slate-300"
-          >
-            {showHint ? profile.ctaHint : ''}
-          </p>
-        </div>
+        <a
+          href="#projects"
+          className="mt-2 rounded-lg bg-cyan-700 px-6 py-3 font-medium text-white hover:bg-cyan-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
+        >
+          {profile.ctaLabel}
+        </a>
       </div>
     </section>
   )
